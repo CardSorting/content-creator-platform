@@ -33,8 +33,7 @@ export const accounts = pgTable('accounts', {
 
 // Sessions table (for Auth.js)
 export const sessions = pgTable('sessions', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  sessionToken: text('session_token').unique().notNull(),
+  sessionToken: text('session_token').primaryKey().notNull(),
   userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
   expires: timestamp('expires', { mode: 'date' }).notNull(),
 });
